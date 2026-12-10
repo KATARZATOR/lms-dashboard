@@ -1,5 +1,6 @@
+import AppRouter from "./router";
 function App() {
-  return <h1>LMS Dashboard!</h1>;
+  return <AppRouter />;
 }
 
 export default App;
