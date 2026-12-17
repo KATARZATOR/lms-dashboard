@@ -1,0 +1,158 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  gap: 28px;
+  min-height: 48px;
+  padding: 8px 30px;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  box-shadow: 0 -3px 8px rgb(0 0 0 / 3%);
+}
+
+.pagination__pages {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pagination__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+.pagination__button:not(:disabled):hover {
+  background-color: var(--color-surface);
+}
+
+.pagination__button--active {
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.pagination__button:disabled {
+  opacity: 0.4;
+}
+
+.pagination__dots {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.pagination__limit-wrapper {
+  position: relative;
+  width: 62px;
+}
+
+.pagination__limit {
+  width: 100%;
+  height: 30px;
+  padding: 0 26px 0 10px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: 14px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.pagination__limit-icon {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-primary);
+}
+
+.pagination__goto {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: 24px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.pagination__goto input {
+  width: 42px;
+  height: 26px;
+  padding: 2px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  color: var(--color-text);
+  text-align: center;
+  appearance: textfield;
+}
+
+.pagination__goto input::-webkit-inner-spin-button,
+.pagination__goto input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .pagination {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .pagination__goto {
+    margin-left: 0;
+  }
+
+  .pagination__pages {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 1280px) {
+  .pagination {
+    gap: 16px;
+    min-height: 40px;
+    padding: 8px 16px;
+  }
+
+  .pagination__goto {
+    margin-left: 0;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .pagination {
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .pagination__pages {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .pagination__button {
+    min-width: 26px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .pagination__goto {
+    font-size: 12px;
+  }
+}
+.pagination__button {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}

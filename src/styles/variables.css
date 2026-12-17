@@ -1,0 +1,12 @@
+:root {
+  --color-primary: #c63031;
+  --color-primary-dark: #5d1718;
+  --color-background: #ffffff;
+  --color-text: #333333;
+  --color-text-secondary: #808080;
+  --font-family: 'Montserrat', sans-serif;
+  --color-page-background: #fafafa;
+  --color-surface: #f6f6f6;
+  --color-border: #ebebeb;
+  --color-primary-light: #fcf4f4;
+}

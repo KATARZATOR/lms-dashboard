@@ -1,0 +1,246 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  flex-shrink: 0;
+  padding: 0 32px;
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+}
+
+.header__logo {
+  display: block;
+  width: 170px; /* Сверь ширину логотипа в Figma */
+  height: auto;
+}
+
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header__search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 300px;
+  height: 50px;
+  padding: 0 18px;
+  border-radius: 6px;
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+}
+
+.header__search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 16px;
+  outline: none;
+}
+
+.header__search:focus-within {
+  outline: 1px solid var(--color-primary);
+}
+
+.header__language-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.header__language {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 10px 24px 10px 8px;
+  color: var(--color-text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.header__language-wrapper svg {
+  position: absolute;
+  right: 4px;
+  pointer-events: none;
+}
+
+.header__dropdown {
+  position: relative;
+}
+
+.header__dropdown summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.header__dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.header__notifications {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--color-text-secondary);
+  border-radius: 6px;
+}
+
+.header__notifications:hover {
+  background-color: var(--color-surface);
+}
+
+.header__profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.header__profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 125px;
+}
+
+.header__name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.header__position {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.header__dropdown-content {
+  position: absolute;
+  top: calc(100% + 16px);
+  right: 0;
+  z-index: 20;
+  width: 240px;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-background);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+  font-size: 14px;
+}
+
+@media (max-width: 1280px), (max-height: 800px) {
+  .header {
+    height: 64px;
+    padding: 0 20px;
+  }
+
+  .header__logo {
+    width: 140px;
+  }
+
+  .header__search {
+    width: 220px;
+    height: 38px;
+    padding: 0 12px;
+  }
+
+  .header__search input {
+    font-size: 14px;
+  }
+
+  .header__right {
+    gap: 16px;
+  }
+
+  .header__avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .header__profile-info {
+    min-width: 0;
+  }
+
+  .header__name {
+    font-size: 12px;
+  }
+
+  .header__position {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 900px) {
+  .header__search {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    height: 56px;
+    padding: 0 16px;
+  }
+
+  .header__logo {
+    width: 120px;
+  }
+
+  .header__profile-info {
+    display: none;
+  }
+
+  .header__right {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header__language-wrapper {
+    display: none;
+  }
+
+  .header__logo {
+    width: 110px;
+  }
+
+  .header__dropdown-content {
+    width: 180px;
+  }
+}
+.header__profile > svg {
+  transition: transform 0.2s ease;
+}
+
+.header__dropdown[open] .header__profile > svg {
+  transform: rotate(180deg);
+}
+
+.header__notifications {
+  transition: background-color 0.2s ease;
+}

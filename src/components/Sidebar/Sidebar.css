@@ -1,0 +1,156 @@
+.sidebar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 88px;
+  flex-shrink: 0;
+  background-color: var(--color-background);
+  border-right: 1px solid var(--color-border);
+  transition: width 0.2s ease;
+}
+
+.sidebar--expanded {
+  width: 240px;
+}
+
+.sidebar__collapse {
+  position: absolute;
+  top: 20px;
+  right: -16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-background);
+  color: var(--color-text-secondary);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 5%);
+}
+
+.sidebar--expanded .sidebar__collapse svg {
+  transform: rotate(180deg);
+}
+
+.sidebar__main {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 88px; /* Сверь нижний отступ в Figma */
+}
+
+.sidebar__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 72px;
+  padding: 0;
+  border: none;
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.sidebar__item svg {
+  flex-shrink: 0;
+}
+
+.sidebar__item span {
+  display: none;
+}
+
+.sidebar__item:not(:disabled):hover {
+  background-color: var(--color-surface);
+}
+
+.sidebar__item:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.sidebar__item.active {
+  border-left-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.sidebar__item--small {
+  height: 40px;
+}
+
+.sidebar--expanded .sidebar__item {
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 0 24px;
+}
+
+.sidebar--expanded .sidebar__item span {
+  display: inline;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .sidebar,
+  .sidebar--expanded {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .sidebar__collapse,
+  .sidebar__bottom {
+    display: none;
+  }
+
+  .sidebar__main {
+    flex-direction: row;
+  }
+
+  .sidebar__item,
+  .sidebar--expanded .sidebar__item {
+    flex: 1;
+    justify-content: center;
+    height: 48px;
+    padding: 0;
+    border-left: none;
+    border-bottom: 3px solid transparent;
+  }
+
+  .sidebar--expanded .sidebar__item span {
+    display: none;
+  }
+
+  .sidebar__item.active {
+    border-bottom-color: var(--color-primary);
+  }
+}
+.sidebar__collapse svg {
+  transition: transform 0.2s ease;
+}
+
+.sidebar__collapse {
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sidebar__collapse:hover {
+  background-color: var(--color-surface);
+}
+
+.sidebar__item {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
