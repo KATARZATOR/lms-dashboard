@@ -78,11 +78,9 @@ function ContentPage() {
 
   const isLoading = isPostsLoading || isUsersLoading;
   const isFetching = isPostsFetching || isUsersFetching;
-  const isError = isPostsError || isUsersError;
+  const isError = (isPostsError && !postsData) || (isUsersError && !usersData);
 
-  const usersById = new Map(
-    (usersData?.users ?? []).map((user) => [user.id, user])
-  );
+  const usersById = new Map((usersData?.users ?? []).map((user) => [user.id, user]));
 
   const courses = (postsData?.posts ?? []).map((post) => {
     const author = usersById.get(post.userId);
@@ -93,31 +91,22 @@ function ContentPage() {
       category: post.tags?.[0] || 'Uncategorized',
       views: post.views,
       likes: post.reactions.likes,
-      author: author
-        ? `${author.firstName} ${author.lastName}`
-        : 'Unknown author',
-      authorInitials: author
-        ? `${author.firstName[0]}${author.lastName[0]}`
-        : '?',
+      author: author ? `${author.firstName} ${author.lastName}` : 'Unknown author',
+      authorInitials: author ? `${author.firstName[0]}${author.lastName[0]}` : '?',
     };
   });
 
   const authors = [...new Set(courses.map((course) => course.author))].sort();
 
   const filteredCourses = courses.filter((course) => {
-    const matchesSearch = course.title
-      .toLowerCase()
-      .includes(filters.search.toLowerCase());
+    const matchesSearch = course.title.toLowerCase().includes(filters.search.toLowerCase());
 
     const matchesAuthor = !filters.filter || course.author === filters.filter;
 
     return matchesSearch && matchesAuthor;
   });
 
-  const visibleCourses = filteredCourses.slice(
-    (page - 1) * limit,
-    page * limit
-  );
+  const visibleCourses = filteredCourses.slice((page - 1) * limit, page * limit);
 
   function handleApply(values) {
     setFilters(values);
@@ -183,10 +172,7 @@ function ContentPage() {
             </div>
           ) : (
             <>
-              <div
-                className="content-page__body"
-                aria-busy={isFetching}
-              >
+              <div className="content-page__body" aria-busy={isFetching}>
                 <Filters
                   placeholder="Course name"
                   filterLabel="Author"
@@ -195,9 +181,7 @@ function ContentPage() {
                   onReset={handleReset}
                 />
 
-                <p className="content-page__count">
-                  {filteredCourses.length} courses found
-                </p>
+                <p className="content-page__count">{filteredCourses.length} courses found</p>
 
                 <div className="content-page__list">
                   {visibleCourses.map((course) => (
@@ -205,9 +189,7 @@ function ContentPage() {
                   ))}
 
                   {visibleCourses.length === 0 && (
-                    <p className="content-page__empty">
-                      No courses found
-                    </p>
+                    <p className="content-page__empty">No courses found</p>
                   )}
                 </div>
               </div>

@@ -5,8 +5,6 @@ import Pagination from '../../components/Pagination/Pagination';
 import { useGetUsersQuery } from '../../api/usersApi';
 import './UsersPage.css';
 
-
-
 const initialFilters = {
   search: '',
   filter: '',
@@ -16,25 +14,21 @@ const initialFilters = {
 function UsersPage() {
   const { data, isLoading, isError, isFetching, refetch } = useGetUsersQuery();
 
-const users = data?.users ?? [];
+  const users = data?.users ?? [];
 
-const positions = [
-  ...new Set(users.map((user) => user.company.title)),
-];
+  const positions = [...new Set(users.map((user) => user.company.title))];
 
-const departments = [
-  ...new Set(users.map((user) => user.company.department)),
-];
+  const departments = [...new Set(users.map((user) => user.company.department))];
   const [filters, setFilters] = useState(initialFilters);
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(50);
   const [expandedIds, setExpandedIds] = useState([]);
 
+  const search = filters.search.toLowerCase().replace(/,/g, ' ').replace(/\s+/g, ' ').trim();
+
   const filteredUsers = users.filter((user) => {
     const fullName = `${user.firstName} ${user.lastName}`.toLowerCase();
     const reverseName = `${user.lastName} ${user.firstName}`.toLowerCase();
-
-    const search = filters.search.toLowerCase().replace(/,/g, '').trim();
 
     const matchesSearch = fullName.includes(search) || reverseName.includes(search);
 
@@ -118,40 +112,37 @@ const departments = [
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
- if (isLoading) {
-  return (
-    <section className="users-page">
-      <div className="users-page__toolbar" role="status">
-        Loading employees...
-      </div>
-    </section>
-  );
-}
+  if (isLoading) {
+    return (
+      <section className="users-page">
+        <div className="users-page__toolbar" role="status">
+          Loading employees...
+        </div>
+      </section>
+    );
+  }
 
-if (isError && !data) {
-  return (
-    <section className="users-page">
-      <div className="users-page__toolbar" role="alert">
-        <p>Failed to load employees.</p>
+  if (isError && !data) {
+    return (
+      <section className="users-page">
+        <div className="users-page__toolbar" role="alert">
+          <p>Failed to load employees.</p>
 
-        <button
-          type="button"
-          className="users-page__export"
-          onClick={refetch}
-        >
-          Try again
-        </button>
-      </div>
-    </section>
-  );
-} 
+          <button
+            type="button"
+            className="users-page__export"
+            onClick={refetch}
+            disabled={isFetching}
+          >
+            Try again
+          </button>
+        </div>
+      </section>
+    );
+  }
 
   return (
-    <section
-  className="users-page"
-  aria-label="Employees"
-  aria-busy={isFetching}
->
+    <section className="users-page" aria-label="Employees" aria-busy={isFetching}>
       <div className="users-page__toolbar">
         <div className="users-page__filters">
           <Filters

@@ -1,7 +1,8 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+const CopyWebpackPlugin = require('copy-webpack-plugin');
 
-module.exports = {
+module.exports = (env, argv) => ({
   entry: './src/index.jsx',
 
   output: {
@@ -20,7 +21,12 @@ module.exports = {
       {
         test: /\.(js|jsx)$/,
         exclude: /node_modules/,
-        use: 'babel-loader',
+        use: {
+          loader: 'babel-loader',
+          options: {
+            envName: argv.mode === 'production' ? 'production' : 'development',
+          },
+        },
       },
       {
         test: /\.css$/,
@@ -37,6 +43,14 @@ module.exports = {
     new HtmlWebpackPlugin({
       template: './public/index.html',
     }),
+    new CopyWebpackPlugin({
+      patterns: [
+        {
+          from: './public/robots.txt',
+          to: 'robots.txt',
+        },
+      ],
+    }),
   ],
 
   devServer: {
@@ -45,4 +59,4 @@ module.exports = {
     hot: true,
     historyApiFallback: true,
   },
-};
+});

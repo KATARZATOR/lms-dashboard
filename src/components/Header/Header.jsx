@@ -3,6 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { logout } from '../../features/auth/authSlice';
 import logo from '../../assets/images/logo.svg';
 import './Header.css';
+import { baseApi } from '../../api/baseApi';
 
 function Header() {
   const user = useSelector((state) => state.auth.user);
@@ -14,6 +15,7 @@ function Header() {
 
   function handleLogout() {
     dispatch(logout());
+    dispatch(baseApi.util.resetApiState());
   }
 
   return (

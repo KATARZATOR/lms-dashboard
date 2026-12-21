@@ -32,18 +32,25 @@ function LoginPage() {
         password,
       }).unwrap();
 
-      const { accessToken, refreshToken, ...user } = response;
+      const { accessToken } = response;
+
+      const user = {
+        id: response.id,
+        username: response.username,
+        firstName: response.firstName,
+        lastName: response.lastName,
+        email: response.email,
+        image: response.image,
+      };
 
       dispatch(
         setCredentials({
           user,
           accessToken,
-        })
+        }),
       );
     } catch (error) {
-      setErrorMessage(
-        error.data?.message || 'Unable to sign in. Please try again.'
-      );
+      setErrorMessage(error.data?.message || 'Unable to sign in. Please try again.');
     }
   }
 
@@ -52,13 +59,9 @@ function LoginPage() {
   }
 
   return (
-    <div className="login-page">
+    <main className="login-page">
       <section className="login-page__promo">
-        <img
-          src={bottomDecoration}
-          alt=""
-          className="login-page__bottom-decoration"
-        />
+        <img src={bottomDecoration} alt="" className="login-page__bottom-decoration" />
 
         <div className="login-page__icons">
           <img src={brainIcon} alt="" />
@@ -76,27 +79,16 @@ function LoginPage() {
           <p>Growth of Skills, Growth of Opportunities</p>
         </div>
 
-        <img
-          src={topDecoration}
-          alt=""
-          className="login-page__top-decoration"
-        />
+        <img src={topDecoration} alt="" className="login-page__top-decoration" />
       </section>
 
       <section className="login-page__auth">
         <div className="login-page__auth-content">
-          <h2 className="login-page__auth-title">
-            Welcome to Innowise LMS
-          </h2>
+          <h2 className="login-page__auth-title">Welcome to Innowise LMS</h2>
 
-          <p className="login-page__auth-description">
-            Sign in to your account
-          </p>
+          <p className="login-page__auth-description">Sign in to your account</p>
 
-          <form
-            className="login-page__form"
-            onSubmit={handleSubmit}
-          >
+          <form className="login-page__form" onSubmit={handleSubmit}>
             <div className="login-page__field">
               <label htmlFor="username">Username</label>
 
@@ -133,17 +125,13 @@ function LoginPage() {
               </p>
             )}
 
-            <button
-              type="submit"
-              className="login-page__submit"
-              disabled={isLoading}
-            >
+            <button type="submit" className="login-page__submit" disabled={isLoading}>
               {isLoading ? 'Signing in...' : 'Sign in'}
             </button>
           </form>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
 
