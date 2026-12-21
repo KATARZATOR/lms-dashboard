@@ -1,8 +1,21 @@
 import { Search, ChevronDown, Bell } from 'lucide-react';
+import { useSelector, useDispatch } from 'react-redux';
+import { logout } from '../../features/auth/authSlice';
 import logo from '../../assets/images/logo.svg';
 import './Header.css';
 
 function Header() {
+  const user = useSelector((state) => state.auth.user);
+  const dispatch = useDispatch();
+
+  const fullName = user ? `${user.firstName} ${user.lastName}` : 'Guest';
+
+  const initials = user ? `${user.firstName[0]}${user.lastName[0]}` : 'G';
+
+  function handleLogout() {
+    dispatch(logout());
+  }
+
   return (
     <header className="header">
       <div className="header__brand">
@@ -33,17 +46,32 @@ function Header() {
 
         <details className="header__dropdown">
           <summary className="header__profile">
-            <span className="header__avatar">DS</span>
+            {user?.image ? (
+              <img src={user.image} alt="" className="header__avatar" />
+            ) : (
+              <span className="header__avatar">{initials}</span>
+            )}
 
             <span className="header__profile-info">
-              <span className="header__name">Darrell Steward</span>
-              <span className="header__position">QA Engineer</span>
+              <span className="header__name">{fullName}</span>
+
+              <span className="header__position">
+                {user ? user.company?.title || 'Employee' : 'Not signed in'}
+              </span>
             </span>
 
             <ChevronDown size={16} />
           </summary>
 
-          <div className="header__dropdown-content">Signed in as Darrell Steward</div>
+          <div className="header__dropdown-content">
+            {user ? (
+              <button type="button" className="header__logout" onClick={handleLogout}>
+                Sign out
+              </button>
+            ) : (
+              <span>You are not signed in</span>
+            )}
+          </div>
         </details>
       </div>
     </header>

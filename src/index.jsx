@@ -1,6 +1,9 @@
 import { createRoot } from 'react-dom/client';
-import App from './app/App';
 import { BrowserRouter } from 'react-router';
+import { Provider } from 'react-redux';
+import App from './app/App';
+import store from './app/store';
+
 import '@fontsource/montserrat/400.css';
 import '@fontsource/montserrat/500.css';
 import '@fontsource/montserrat/600.css';
@@ -12,7 +15,9 @@ const container = document.getElementById('root');
 const root = createRoot(container);
 
 root.render(
-  <BrowserRouter>
-    <App />
-  </BrowserRouter>,
+  <Provider store={store}>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </Provider>,
 );
