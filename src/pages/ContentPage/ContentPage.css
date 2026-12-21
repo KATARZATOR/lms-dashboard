@@ -385,3 +385,38 @@
     height: 36px;
   }
 }
+.content-page__status {
+  padding: 40px;
+  color: var(--color-text);
+}
+
+.content-page__retry {
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  color: var(--color-primary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.content-page__retry:hover {
+  color: var(--color-primary-dark);
+}
+
+.content-page__retry:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.content-page__participants {
+  gap: 12px;
+}
+
+.content-page__author {
+  min-width: 0;
+}
+
+.content-page__author strong {
+  overflow-wrap: anywhere;
+}
